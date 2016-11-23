@@ -113,27 +113,18 @@ b) Allow mod_rewrite
 
 Change AllowOverwrites to all like this
 
-`DocumentRoot /var/www/
+`DocumentRoot /var/www/`<br>
+`<Directory />`<br>
+`Options FollowSymLinks`<br>
+`AllowOverride all`<br>
+`</Directory>`
 
-<Directory />
-
-Options FollowSymLinks
-
-AllowOverride all
-
-</Directory>`
-
-`<Directory /var/www >
-
-Options Indexes FollowSymLinks MultiViews
-
-AllowOverride all
-
-Order allow,deny
-
-allow from all
-
-</Directory>`
+`<Directory /var/www >`<br>
+`Options Indexes FollowSymLinks MultiViews`<br>
+`AllowOverride all`<br>
+`Order allow,deny`<br>
+`allow from all`<br>
+`</Directory>`
 
 Also we need this commands:
 
@@ -166,11 +157,11 @@ a) Secure installation
 `mysql_secure_installation`
 - Insert your MySQL root password
 
-`Change the root pass --> no
-Remove anonymous users --> yes
-Disallow root login remotely --> yes
-Remove test database and access to it --> yes
-Reload privilege tables now --> yes`
+`Change the root pass --> no`<br>
+`Remove anonymous users --> yes`<br>
+`Disallow root login remotely --> yes`<br>
+`Remove test database and access to it --> yes`<br>
+`Reload privilege tables now --> yes`
 
 
 b) Create database, database user and database password
@@ -197,6 +188,7 @@ b) Create database, database user and database password
 
 
 a) Get and install sudo
+
 `apt-get install sudo -y`
 
 
@@ -211,7 +203,7 @@ a) Get facilemanager
 
 b) Unzip facileManager
 
-´tar zxvf facilemanager-complete-2.3.3.tar.gz´
+`tar zxvf facilemanager-complete-2.3.3.tar.gz`
 
 
 c) Move facileManager to the right directory
@@ -267,27 +259,18 @@ b) Allow mod_rewrite
 
 Change AllowOverwrites to all like this
 
-`DocumentRoot /var/www/
+`DocumentRoot /var/www/`<br>
+`<Directory />`<br>
+`Options FollowSymLinks`<br>
+`AllowOverride all`<br>
+`</Directory>`
 
-<Directory />
-
-Options FollowSymLinks
-
-AllowOverride all
-
-</Directory>`
-
-`<Directory /var/www >
-
-Options Indexes FollowSymLinks MultiViews
-
-AllowOverride all
-
-Order allow,deny
-
-allow from all
-
-</Directory>`
+`<Directory /var/www >`<br>
+`Options Indexes FollowSymLinks MultiViews`<br>
+`AllowOverride all`<br>
+`Order allow,deny`<br>
+`allow from all`<br>
+`</Directory>`
 
 Also we need this commands:
 
