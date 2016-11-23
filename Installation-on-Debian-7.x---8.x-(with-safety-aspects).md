@@ -172,7 +172,7 @@ b) Create database, database user and database password
 a) Get and install sudo
 `apt-get install sudo -y`
 
-**5. Install facileManager**
+### Install facileManager
 
 a) Get facilemanager
 
@@ -204,11 +204,11 @@ c) Move facileManager to the right directory
 ***
 
 ## 3. Client server
-**Secure the server**
+### Secure the server
 
 Same like 2. Management server
 
-**Install apache and php**
+### Install apache and php
 
 **1) Install Apache2**
 
@@ -268,7 +268,7 @@ c) Restart apache
 
 `apt-get install bind9 dnsutils -y`
 
-**4) Set up the hostname**
+### Set up the hostname
 
 `hostname ns1.DOMAIN.TLD`
  + Change the current hostname
@@ -276,7 +276,7 @@ c) Restart apache
 `nano /etc/hostname`
 + Change the hostname, after reboot you will get the same.
 
-**5) Install facileManager client**
+### Install facileManager client
 
 a) Get facilemanager
 
