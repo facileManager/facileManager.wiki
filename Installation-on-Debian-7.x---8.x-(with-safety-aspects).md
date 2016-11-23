@@ -26,14 +26,14 @@ In this tutorial we will install 1 management server and 2 client server (namese
 a) Connect to your server and change your root password
 
 `passwd`
-+ Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
-+ Retype the new password
+- Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
+- Retype the new password
 
 b) Add new SSH group and add a special sshuser
 
 `adduser USERNAME --ingroup YOURSSHROUP`
-+ Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
-+ Retype the new password
+- Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
+- Retype the new password
 
 c) Change SSH port and access
 
@@ -41,16 +41,16 @@ c) Change SSH port and access
 
 `# What ports, IPs and protocols we listen for
 Port 22`
-+ Change the port to 2200 or 5220 or what ever you want
+- Change the port to 2200 or 5220 or what ever you want
 
 `#Authentication: 
 LoginGraceTime 30 
 PermitRootLogin yes
 StrictModes yes`
-+ Change PermitRootLogin to no and add this rule.
+- Change PermitRootLogin to no and add this rule.
 
 `AllowGroups YOURSSHGROUP`
-+ Now we have te restart the SSH service
+- Now we have te restart the SSH service
 
 `/etc/init.d/ssh restart`
 
@@ -64,14 +64,14 @@ e) install fail2ban
 
 `nano /etc/fail2ban/jail.local`
 
-+ Change settings like bantime or maxentry
+- Change settings like bantime or maxentry
 
 `service fail2ban restart`
 
 f) Install rootkithunter
 
 `apt-get install rkhunter -y`
-+ Check your system
+- Check your system
 
 `rkhunter -c`
 
@@ -87,7 +87,7 @@ f) Install rootkithunter
 a) Change Port
 
 `nano /etc/apache2/ports.conf`
-+ Change the "Listen Port 80" to any other port you want
+- Change the "Listen Port 80" to any other port you want
 
 `apachectl graceful`
 
@@ -105,9 +105,9 @@ Change AllowOverwrites to all like this
 <Directory />
 Options FollowSymLinks
 AllowOverride all
-</Directory>
+</Directory>`
 
-<Directory /var/www >
+`<Directory /var/www >
 Options Indexes FollowSymLinks MultiViews
 AllowOverride all
 Order allow,deny
@@ -133,14 +133,14 @@ c) Restart apache
 **3) Install MySQL server**
 
 `apt-get install mysql-server php5-mysql -y`
-+ Set your MySQL root password
+- Set your MySQL root password
 
 `mysql_install_db`
 
 a) Secure installation
 
 `mysql_secure_installation`
-+ Insert your MySQL root password
+- Insert your MySQL root password
 
 `Change the root pass --> no
 Remove anonymous users --> yes
@@ -151,19 +151,19 @@ Reload privilege tables now --> yes`
 b) Create database, database user and database password
 
 `mysql -u root -p`
-+ Insert your MySQL root password
+- Insert your MySQL root password
 
 `mysql> create database NAME;`
-+ Create the NAME of the database
+- Create the NAME of the database
 
 `mysql> CREATE USER 'DBUSER'@'localhost' IDENTIFIED BY 'USERPASSWORD';`
-+ Create DBUSER and set USERPASSWORD
+- Create DBUSER and set USERPASSWORD
 
 `mysql> GRANT ALL PRIVILEGES ON NAME.* TO 'DBUSER'@'localhost';`
-+ Grant all previleges on DBUSER
+- Grant all previleges on DBUSER
 
 `mysql> exit`
-+ Leave MySQL
+- Leave MySQL
 
 **4. Install sudo**
 
@@ -187,19 +187,19 @@ b) Unzip facileManager
 c) Move facileManager to the right directory
 
 `cd /root/facileManager/server`
-+ Go to the facileManager directory
+- Go to the facileManager directory
 
 `rm -r /var/www/index.html`
-+ Remove the old sample page from apache
+- Remove the old sample page from apache
 
 `mv * /var/www`
-+ Moves all content to www directory
+- Moves all content to www directory
 
 `chown root.www-data /var/www`
-+ Set rights for user root
+- Set rights for user root
 
 `chmod -R 775 /var/www`
-+ Set the folder and file permissions
+- Set the folder and file permissions
 
 ***
 
@@ -221,7 +221,7 @@ Same like 2. Management server
 a) Change Port
 
 `nano /etc/apache2/ports.conf`
-+ Change the "Listen Port 80" to any other port you want
+- Change the "Listen Port 80" to any other port you want
 
 `apachectl graceful`
 
@@ -271,10 +271,10 @@ c) Restart apache
 ### Set up the hostname
 
 `hostname ns1.DOMAIN.TLD`
- + Change the current hostname
+- Change the current hostname
 
 `nano /etc/hostname`
-+ Change the hostname, after reboot you will get the same.
+- Change the hostname, after reboot you will get the same.
 
 ### Install facileManager client
 
@@ -295,7 +295,7 @@ c) Create new directory for Client
 d) Move facileManager to the right directory
 
 `cd /root/facileManager/client/facileManager`
-+ Go to the right directory from facileManager
+- Go to the right directory from facileManager
 
 e) Move the content to destination directrory
 
