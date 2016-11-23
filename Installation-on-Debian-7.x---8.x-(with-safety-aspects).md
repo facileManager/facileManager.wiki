@@ -23,11 +23,13 @@ In this tutorial we will install 1 management server and 2 client server (namese
 
 ## 2. Management server
 ### Secure the server (basics)
+
 a) Connect to your server and change your root password
 
 `passwd`
 - Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
 - Retype the new password
+
 
 b) Add new SSH group and add a special sshuser
 
@@ -35,26 +37,33 @@ b) Add new SSH group and add a special sshuser
 - Choose your new safe password (up to 20 alphanumeric signs with special signs or better)
 - Retype the new password
 
+
 c) Change SSH port and access
 
 `nano /etc/ssh/sshd_config`
 
 `# What ports, IPs and protocols we listen for
+
 Port 22`
 - Change the port to 2200 or 5220 or what ever you want
 
 `#Authentication: 
+
 LoginGraceTime 30 
+
 PermitRootLogin yes
+
 StrictModes yes`
-- Change PermitRootLogin to no and add this rule.
+- Change **PermitRootLogin yes** to PermitRootLogin** no and add this rule:
 
 `AllowGroups YOURSSHGROUP`
-- Now we have te restart the SSH service
 
 `/etc/init.d/ssh restart`
+- We have to restart the SSH service
+
 
 d) Test your server access and open (duplicate) the SSH session. Try to login with your old root user, also with your new SSHUSER
+
 
 e) install fail2ban
 
@@ -67,6 +76,7 @@ e) install fail2ban
 - Change settings like bantime or maxentry
 
 `service fail2ban restart`
+
 
 f) Install rootkithunter
 
@@ -84,12 +94,14 @@ f) Install rootkithunter
 
 `apt-get install apache2 -y`
 
+
 a) Change Port
 
 `nano /etc/apache2/ports.conf`
 - Change the "Listen Port 80" to any other port you want
 
 `apachectl graceful`
+
 
 b) Allow mod_rewrite
 
@@ -102,16 +114,25 @@ b) Allow mod_rewrite
 Change AllowOverwrites to all like this
 
 `DocumentRoot /var/www/
+
 <Directory />
+
 Options FollowSymLinks
+
 AllowOverride all
+
 </Directory>`
 
 `<Directory /var/www >
+
 Options Indexes FollowSymLinks MultiViews
+
 AllowOverride all
+
 Order allow,deny
+
 allow from all
+
 </Directory>`
 
 Also we need this commands:
@@ -122,6 +143,7 @@ Also we need this commands:
 
 `apachectl graceful`
 
+
 c) Restart apache
 
 `service apache2 restart`
@@ -130,12 +152,14 @@ c) Restart apache
 
 `apt-get install php5 php5-cgi php5-cli php5-common php5-curl php5-dev php5-gd php5-tidy php5-xmlrpc php5-xsl php5-mcrypt php5-imap php5-imagick libapache2-mod-php5 -y`
 
+
 **3) Install MySQL server**
 
 `apt-get install mysql-server php5-mysql -y`
 - Set your MySQL root password
 
 `mysql_install_db`
+
 
 a) Secure installation
 
@@ -147,6 +171,7 @@ Remove anonymous users --> yes
 Disallow root login remotely --> yes
 Remove test database and access to it --> yes
 Reload privilege tables now --> yes`
+
 
 b) Create database, database user and database password
 
@@ -165,12 +190,15 @@ b) Create database, database user and database password
 `mysql> exit`
 - Leave MySQL
 
+
 **4. Install sudo**
 
 `apt-get update -y`
 
+
 a) Get and install sudo
 `apt-get install sudo -y`
+
 
 ### Install facileManager
 
@@ -180,9 +208,11 @@ a) Get facilemanager
 
 `wget http://www.facilemanager.com/download/facilemanager-complete-2.3.3.tar.gz`
 
+
 b) Unzip facileManager
 
 ´tar zxvf facilemanager-complete-2.3.3.tar.gz´
+
 
 c) Move facileManager to the right directory
 
@@ -218,12 +248,14 @@ Same like 2. Management server
 
 `apt-get install apache2 -y`
 
+
 a) Change Port
 
 `nano /etc/apache2/ports.conf`
 - Change the "Listen Port 80" to any other port you want
 
 `apachectl graceful`
+
 
 b) Allow mod_rewrite
 
@@ -236,16 +268,25 @@ b) Allow mod_rewrite
 Change AllowOverwrites to all like this
 
 `DocumentRoot /var/www/
-<Directory />
-Options FollowSymLinks
-AllowOverride all
-</Directory>
 
-<Directory /var/www >
-Options Indexes FollowSymLinks MultiViews
+<Directory />
+
+Options FollowSymLinks
+
 AllowOverride all
+
+</Directory>`
+
+`<Directory /var/www >
+
+Options Indexes FollowSymLinks MultiViews
+
+AllowOverride all
+
 Order allow,deny
+
 allow from all
+
 </Directory>`
 
 Also we need this commands:
@@ -256,6 +297,7 @@ Also we need this commands:
 
 `apachectl graceful`
 
+
 c) Restart apache
 
 `service apache2 restart`
@@ -264,9 +306,11 @@ c) Restart apache
 
 `apt-get install php5 php5-cgi php5-cli php5-common php5-curl php5-dev php5-gd php5-tidy php5-xmlrpc php5-xsl php5-mcrypt php5-imap php5-imagick libapache2-mod-php5 -y`
 
+
 **3) Install BIND9**
 
 `apt-get install bind9 dnsutils -y`
+
 
 ### Set up the hostname
 
@@ -276,6 +320,7 @@ c) Restart apache
 `nano /etc/hostname`
 - Change the hostname, after reboot you will get the same.
 
+
 ### Install facileManager client
 
 a) Get facilemanager
@@ -284,22 +329,27 @@ a) Get facilemanager
 
 `wget http://www.facilemanager.com/download/facilemanager-complete-2.3.3.tar.gz`
 
+
 b) Unzip facileManager
 
 ´tar zxvf facilemanager-complete-2.3.3.tar.gz´
 
+
 c) Create new directory for Client
 
 `mkdir /usr/local/facileManager`
+
 
 d) Move facileManager to the right directory
 
 `cd /root/facileManager/client/facileManager`
 - Go to the right directory from facileManager
 
+
 e) Move the content to destination directrory
 
 `mv * /usr/local/facileManager`
+
 
 f) Installation and configuration
 
