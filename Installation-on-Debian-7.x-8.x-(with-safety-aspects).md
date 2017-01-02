@@ -2,7 +2,6 @@
 **Text is available under the Creative Commons BY-NC-SA License; additional terms may apply. All information provided without guarantee.**
 
 >Author: Julian Johannsen<br>
->www.julian-johannsen.com
 
 In this tutorial we will install 1 management server and 2 client server (nameserver). You can install facilemanager on every webspace ("mod rewrite" required) with an own MySQL database. In this tutorial we use NANO, you can use any other editor if you want.
 
